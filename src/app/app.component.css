@@ -1,0 +1,37 @@
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center; /* Centra todo */
+            background-color: #f4f4f4;
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 80px; /* Tamaño grande para el nombre */
+            color: #333;
+            margin-bottom: 50px;
+            text-transform: uppercase; /* Letras mayúsculas */
+            letter-spacing: 5px;
+        }
+
+        .contenedor-botones {
+            display: flex;
+            flex-direction: column; /* Pone los botones uno debajo del otro */
+            align-items: center;
+            gap: 20px; /* Espacio entre botones */
+        }
+
+        .boton {
+            text-decoration: none; /* Quita el subrayado del link */
+            background-color: #000; /* Botón negro */
+            color: white; /* Texto blanco */
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 5px; /* Bordes redondeados */
+            width: 200px; /* Ancho fijo para que se vean iguales */
+            transition: background 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #555; /* Cambio de color al pasar el mouse */
+        }

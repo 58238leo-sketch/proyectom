@@ -1,0 +1,46 @@
+<div class="inventario-container">
+  <h2 class="titulo">Administración de Empleados</h2>
+
+  <form [formGroup]="empleadoForm" class="top-bar-form">
+    <input type="number" formControlName="id" placeholder="ID (Manual)" [readonly]="empleadoEnEdicion" [class.readonly]="empleadoEnEdicion">
+    <input type="text" formControlName="nombre" placeholder="Nombre del Empleado">
+    <input type="text" formControlName="departamento" placeholder="Departamento">
+    <input type="number" formControlName="nue" placeholder="NUE">
+    
+    <div class="action-buttons">
+      <button type="button" class="btn-insertar" *ngIf="!empleadoEnEdicion" (click)="guardarEmpleado()">Insertar</button>
+      <button type="button" class="btn-actualizar" *ngIf="empleadoEnEdicion" (click)="guardarEmpleado()">Actualizar</button>
+      <button type="button" class="btn-cancelar" (click)="cancelarEdicion()">Cancelar</button>
+    </div>
+  </form>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+        <th>DEPARTAMENTO</th>
+        <th>NUE</th>
+        <th>EDICIÓN</th>
+        <th>ELIMINAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of listaEmpleados">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.nombre }}</td>
+        <td>{{ emp.departamento }}</td>
+        <td>{{ emp.nue }}</td>
+        <td>
+          <button class="btn-editar" (click)="editarEmpleado(emp)">Editar</button>
+        </td>
+        <td>
+          <button class="btn-eliminar" (click)="eliminarEmpleado(emp.id)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="listaEmpleados.length === 0">
+        <td colspan="6" style="text-align: center; padding: 20px;">No hay registros de empleados.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

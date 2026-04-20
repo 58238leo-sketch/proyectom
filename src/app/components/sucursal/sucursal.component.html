@@ -1,0 +1,46 @@
+<div class="inventario-container">
+  <h2 class="titulo">Administración de Sucursales</h2>
+
+  <form [formGroup]="sucursalForm" class="top-bar-form">
+    <input type="number" formControlName="id" placeholder="ID (Manual)" [readonly]="sucursalEnEdicion" [class.readonly]="sucursalEnEdicion">
+    <input type="text" formControlName="direccion" placeholder="Dirección">
+    <input type="text" formControlName="gerente" placeholder="Gerente">
+    <input type="number" formControlName="meta" placeholder="Meta ($)">
+    
+    <div class="action-buttons">
+      <button type="button" class="btn-insertar" *ngIf="!sucursalEnEdicion" (click)="guardarSucursal()">Insertar</button>
+      <button type="button" class="btn-actualizar" *ngIf="sucursalEnEdicion" (click)="guardarSucursal()">Actualizar</button>
+      <button type="button" class="btn-cancelar" (click)="cancelarEdicion()">Cancelar</button>
+    </div>
+  </form>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>DIRECCIÓN</th>
+        <th>GERENTE</th>
+        <th>META</th>
+        <th>EDICIÓN</th>
+        <th>ELIMINAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let suc of listaSucursales">
+        <td>{{ suc.id }}</td>
+        <td>{{ suc.direccion }}</td>
+        <td>{{ suc.gerente }}</td>
+        <td>${{ suc.meta }}</td>
+        <td>
+          <button class="btn-editar" (click)="editarSucursal(suc)">Editar</button>
+        </td>
+        <td>
+          <button class="btn-eliminar" (click)="eliminarSucursal(suc.id)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="listaSucursales.length === 0">
+        <td colspan="6" style="text-align: center; padding: 20px;">No hay registros de sucursales.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

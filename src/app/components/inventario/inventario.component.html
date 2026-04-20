@@ -1,0 +1,53 @@
+<div class="inventario-container">
+  <h2 class="titulo">Administración de Inventario</h2>
+
+ <form [formGroup]="inventarioForm" class="top-bar-form">
+    <input type="number" formControlName="id" placeholder="ID (Manual)" [readonly]="itemEnEdicion" [class.readonly]="itemEnEdicion">
+    
+    <input type="text" formControlName="marca" placeholder="Introduce Marca">
+    <input type="text" formControlName="color" placeholder="Introduce Color">
+    <input type="number" formControlName="talla" placeholder="Talla">
+    <input type="number" formControlName="unidades" placeholder="Unidades">
+    <input type="number" formControlName="precio" placeholder="Precio ($)">
+    
+    <div class="action-buttons">
+      <button type="button" class="btn-insertar" *ngIf="!itemEnEdicion" (click)="guardarItem()">Insertar</button>
+      <button type="button" class="btn-actualizar" *ngIf="itemEnEdicion" (click)="guardarItem()">Actualizar</button>
+      <button type="button" class="btn-cancelar" (click)="cancelarEdicion()">Cancelar</button>
+    </div>
+  </form>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>MARCA</th>
+        <th>COLOR</th>
+        <th>TALLA</th>
+        <th>UNIDADES</th>
+        <th>PRECIO</th>
+        <th>EDICIÓN</th>
+        <th>ELIMINAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of listaInventario">
+        <td>{{ item.id }}</td>
+        <td>{{ item.marca }}</td>
+        <td>{{ item.color }}</td>
+        <td>{{ item.talla }}</td>
+        <td>{{ item.unidades }}</td>
+        <td>${{ item.precio }}</td>
+        <td>
+          <button class="btn-editar" (click)="editarItem(item)">Editar</button>
+        </td>
+        <td>
+          <button class="btn-eliminar" (click)="eliminarItem(item.id)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="listaInventario.length === 0">
+        <td colspan="8" style="text-align: center; padding: 20px;">No hay registros en el inventario.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

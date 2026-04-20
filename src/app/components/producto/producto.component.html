@@ -1,0 +1,25 @@
+<div class="tienda-container">
+  <h1 class="titulo-tienda">🛒 Sneaker Store Oficial</h1>
+  <p class="subtitulo">Selecciona tu par favorito y regístralo en la base de datos</p>
+
+  <div class="grid-productos">
+    <div class="producto-card" *ngFor="let item of productos">
+      
+      <div class="imagen-container">
+        <img [src]="item.imagen" alt="{{ item.marca }}" class="img-producto">
+      </div>
+      
+      <div class="info-producto">
+        <h2 class="marca">{{ item.marca }}</h2>
+        <p class="detalle"><strong>Color:</strong> {{ item.color }}</p>
+        <p class="detalle"><strong>Talla:</strong> {{ item.talla }}</p>
+        <p class="precio">${{ item.precio }}</p>
+      </div>
+
+      <button class="btn-comprar" (click)="realizarCompra(item)">
+        Comprar
+      </button>
+      
+    </div>
+  </div>
+</div>

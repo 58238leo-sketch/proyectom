@@ -1,0 +1,30 @@
+<div class="tabla-container">
+  <h2>📊 Historial de Ventas</h2>
+  
+  <table class="tabla-ventas">
+    <thead>
+      <tr>
+        <th>Folio (ID)</th>
+        <th>ID Producto</th>
+        <th>Fecha de Venta</th>
+        <th>Total ($)</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let venta of ventas">
+        <td><strong>#{{ venta.id }}</strong></td>
+        <td>{{ venta.id_producto }}</td>
+        <td>{{ venta.fecha | date:'short' }}</td>
+        <td class="total-col">${{ venta.total }}</td>
+        <td>
+          <button class="btn-editar" (click)="editarVenta(venta)">✏️ Editar</button>
+          <button class="btn-eliminar" (click)="eliminarVenta(venta.id)">🗑️ Borrar</button>
+        </td>
+      </tr>
+      <tr *ngIf="ventas.length === 0">
+        <td colspan="5" class="sin-datos">No hay ventas registradas todavía.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
